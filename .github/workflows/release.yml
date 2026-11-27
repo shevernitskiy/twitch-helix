@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      id-token: write # OIDC token for JSR and npm trusted publishing
+      id-token: write # OIDC token for JSR and npm
     steps:
       - name: Checkout
         uses: actions/checkout@v7
