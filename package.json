@@ -1,0 +1,37 @@
+{
+  "name": "@shevernitskiy/twitch-helix",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Zero-dependency, fully typed Twitch Helix REST API client",
+  "keywords": [
+    "api",
+    "client",
+    "helix",
+    "library",
+    "rest",
+    "twitch",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "shevernitskiy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shevernitskiy/twitch-helix"
+  },
+  "type": "module",
+  "module": "./src/helix.ts",
+  "types": "./src/helix.ts",
+  "scripts": {
+    "format": "bun fmt",
+    "typecheck": "bun check",
+    "test": "bun test",
+    "build:npm": "bun run scripts/build-npm.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.6.6"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

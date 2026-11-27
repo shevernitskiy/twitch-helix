@@ -1,0 +1,16 @@
+{
+  "name": "@shevernitskiy/twitch-helix",
+  "version": "0.1.0",
+  "exports": "./src/helix.ts",
+  "exclude": [
+    "npm",
+    "node_modules",
+    "scripts",
+    "tests",
+    ".github",
+    "tsconfig.json",
+    "bunfig.toml",
+    "bun.lock",
+    "package.json"
+  ]
+}
