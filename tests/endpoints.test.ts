@@ -375,6 +375,9 @@ describe("Bits endpoint", () => {
     await bits.getBitsLeaderboard({ count: 2, period: "week", started_at: "2026-01-01T00:00:00Z", user_id: "u1" });
     await bits.getCheermotes({ broadcaster_id: "b1" });
     await bits.getCustomPowerUps({ broadcaster_id: "b1", id: ["p1", "p2"] });
+    await bits.createCustomPowerUp({ broadcaster_id: "b1", title: "Horde", bits: 100, prompt: "Say it" });
+    await bits.updateCustomPowerUp({ broadcaster_id: "b1", id: "p1", is_enabled: false, bits: 200 });
+    await bits.deleteCustomPowerUp({ broadcaster_id: "b1", id: "p1" });
     await bits.getExtensionTransactions({ extension_id: "e1", id: ["t1"], first: 5, after: "cursor" });
 
     expect(requests).toEqual([
@@ -387,6 +390,21 @@ describe("Bits endpoint", () => {
       {
         method: "GET",
         url: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=b1&id=p1&id=p2",
+        body: undefined,
+      },
+      {
+        method: "POST",
+        url: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=b1",
+        body: '{"title":"Horde","bits":100,"prompt":"Say it"}',
+      },
+      {
+        method: "PATCH",
+        url: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=b1&id=p1",
+        body: '{"is_enabled":false,"bits":200}',
+      },
+      {
+        method: "DELETE",
+        url: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=b1&id=p1",
         body: undefined,
       },
       {

@@ -152,7 +152,7 @@ field in its OAuth responses.
 | --------------- | ------: | ---------------------------------------------- |
 | `ads`           |       3 | Commercials and ad schedules                   |
 | `analytics`     |       2 | Extension and game analytics                   |
-| `bits`          |       4 | Bits leaderboard, Cheermotes, and transactions |
+| `bits`          |       7 | Bits leaderboard, Cheermotes, and Power-ups    |
 | `channelPoints` |       6 | Custom rewards and redemptions                 |
 | `charity`       |       2 | Charity campaigns and donations                |
 | `chat`          |      19 | Messages, emotes, badges, settings, and pins   |
