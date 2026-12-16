@@ -86,6 +86,8 @@ export class Subscriptions extends Endpoint {
       gifter_name: string;
       /** Whether the subscription is a gift subscription. Is true if the subscription was gifted. */
       is_gift: boolean;
+      /** Whether the subscription is in a free trial. Is true while the subscription is in a free trial. */
+      is_free_trial: boolean;
       /** The name of the subscription. */
       plan_name: string;
       /** The type of subscription: Tier 1, Tier 2, or Tier 3. */
@@ -141,6 +143,8 @@ export class Subscriptions extends Endpoint {
       gifter_name?: string;
       /** Whether the subscription is a gift subscription. Is true if the subscription was gifted. */
       is_gift: boolean;
+      /** Whether the subscription is in a free trial. Is true while the subscription is in a free trial. */
+      is_free_trial: boolean;
       /** The type of subscription: Tier 1, Tier 2, or Tier 3. */
       tier: "1000" | "2000" | "3000";
     }[];

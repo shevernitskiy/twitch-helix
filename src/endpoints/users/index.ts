@@ -228,9 +228,12 @@ export class Users extends Endpoint {
           name?: string;
         }
       >;
-      /** Video-component extension slots (`"1"`, `"2"`). */
+      /**
+       * Video-component extension slots (`"1"`, `"2"`, `"3"`).
+       * Always contains the keys `"1"`, `"2"`, and `"3"`; an inactive slot contains only `active`.
+       */
       component: Record<
-        string,
+        "1" | "2" | "3",
         {
           /** Whether the extension is active in this slot. */
           active: boolean;
