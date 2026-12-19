@@ -148,37 +148,37 @@ field in its OAuth responses.
 
 ## 🧩 API namespaces
 
-| Namespace       | Methods | Area                                           |
-| --------------- | ------: | ---------------------------------------------- |
-| `ads`           |       3 | Commercials and ad schedules                   |
-| `analytics`     |       2 | Extension and game analytics                   |
-| `bits`          |       7 | Bits leaderboard, Cheermotes, and Power-ups    |
-| `channelPoints` |       6 | Custom rewards and redemptions                 |
-| `charity`       |       2 | Charity campaigns and donations                |
-| `chat`          |      19 | Messages, emotes, badges, settings, and pins   |
-| `channels`      |       5 | Channel information, editors, and followers    |
-| `clips`         |       4 | Clips and clip downloads                       |
-| `ccls`          |       1 | Content classification labels                  |
-| `conduits`      |       6 | EventSub conduits and shards                   |
-| `entitlements`  |       2 | Drops entitlements                             |
-| `eventsub`      |       3 | EventSub subscriptions                         |
-| `extensions`    |      12 | Extensions, configuration, JWT, and PubSub     |
-| `games`         |       2 | Games and categories                           |
-| `goals`         |       1 | Creator goals                                  |
-| `guestStar`     |      12 | Guest Star sessions, slots, and invites        |
-| `hypeTrain`     |       1 | Hype Train status                              |
-| `moderation`    |      25 | Moderators, bans, warnings, and AutoMod        |
-| `polls`         |       3 | Polls                                          |
-| `predictions`   |       3 | Predictions                                    |
-| `raids`         |       2 | Raids                                          |
-| `schedule`      |       6 | Stream schedule and iCalendar                  |
-| `search`        |       2 | Channel and category search                    |
-| `streams`       |       5 | Streams, markers, and stream keys              |
-| `subscriptions` |       2 | Channel subscriptions                          |
-| `teams`         |       2 | Teams                                          |
-| `users`         |       9 | Users, blocks, and extensions                  |
-| `videos`        |       2 | Videos                                         |
-| `whispers`      |       1 | Whispers                                       |
+| Namespace       | Methods | Area                                         |
+| --------------- | ------: | -------------------------------------------- |
+| `ads`           |       3 | Commercials and ad schedules                 |
+| `analytics`     |       2 | Extension and game analytics                 |
+| `bits`          |       7 | Bits leaderboard, Cheermotes, and Power-ups  |
+| `channelPoints` |       6 | Custom rewards and redemptions               |
+| `charity`       |       2 | Charity campaigns and donations              |
+| `chat`          |      19 | Messages, emotes, badges, settings, and pins |
+| `channels`      |       5 | Channel information, editors, and followers  |
+| `clips`         |       4 | Clips and clip downloads                     |
+| `ccls`          |       1 | Content classification labels                |
+| `conduits`      |       6 | EventSub conduits and shards                 |
+| `entitlements`  |       2 | Drops entitlements                           |
+| `eventsub`      |       3 | EventSub subscriptions                       |
+| `extensions`    |      12 | Extensions, configuration, JWT, and PubSub   |
+| `games`         |       2 | Games and categories                         |
+| `goals`         |       1 | Creator goals                                |
+| `guestStar`     |      12 | Guest Star sessions, slots, and invites      |
+| `hypeTrain`     |       1 | Hype Train status                            |
+| `moderation`    |      25 | Moderators, bans, warnings, and AutoMod      |
+| `polls`         |       3 | Polls                                        |
+| `predictions`   |       3 | Predictions                                  |
+| `raids`         |       2 | Raids                                        |
+| `schedule`      |       6 | Stream schedule and iCalendar                |
+| `search`        |       2 | Channel and category search                  |
+| `streams`       |       5 | Streams, markers, and stream keys            |
+| `subscriptions` |       2 | Channel subscriptions                        |
+| `teams`         |       2 | Teams                                        |
+| `users`         |       9 | Users, blocks, and extensions                |
+| `videos`        |       2 | Videos                                       |
+| `whispers`      |       1 | Whispers                                     |
 
 Each namespace exposes methods that mirror the corresponding section of the
 [Twitch Helix API reference](https://dev.twitch.tv/docs/api/reference/).
