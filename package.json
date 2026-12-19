@@ -1,6 +1,6 @@
 {
   "name": "@shevernitskiy/twitch-helix",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": false,
   "description": "Zero-dependency, fully typed Twitch Helix REST API client",
   "keywords": [
