@@ -14,10 +14,18 @@
   ],
   "license": "MIT",
   "author": "shevernitskiy",
+  "homepage": "https://github.com/shevernitskiy/twitch-helix#readme",
+  "bugs": {
+    "url": "https://github.com/shevernitskiy/twitch-helix/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/shevernitskiy/twitch-helix"
   },
+  "engines": {
+    "node": ">= 22"
+  },
+  "sideEffects": false,
   "type": "module",
   "module": "./src/helix.ts",
   "types": "./src/helix.ts",
@@ -25,13 +33,11 @@
     "format": "bun fmt",
     "typecheck": "bun check",
     "test": "bun test",
+    "lint": "bun lint --fix",
     "build:npm": "bun run scripts/build-npm.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^26.6.6"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   }
 }

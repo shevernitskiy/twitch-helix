@@ -342,7 +342,9 @@ export class BaseClient {
             if (parsed.message) {
               message = parsed.message;
             }
-          } catch {}
+          } catch {
+            // JSON failed, ignore
+          }
         }
         return {
           token: null,
