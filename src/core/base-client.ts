@@ -2,6 +2,7 @@ import type { AppToken, UserToken, ValidateToken } from "../types/api.ts";
 
 /** Refresh preemptively 5s before `expires_at` to absorb clock skew and network latency. */
 const EXPIRY_LEEWAY_MS = 5_000;
+const DEFAULT_TIMEOUT_MS = 15_000;
 
 /** Minimal Fetch API signature compatible with global `fetch`, Bun, Node, browsers, and test mocks. */
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
@@ -46,6 +47,7 @@ export type BaseClientOptions = {
   authBaseUrl?: string;
   /** Custom `fetch` implementation. Defaults to `globalThis.fetch`. */
   fetch?: FetchLike;
+  timeoutMs?: number;
 };
 
 /** Error thrown when OAuth token acquisition, refresh, or validation fails. */
@@ -90,8 +92,9 @@ async function requestAppToken(
   tokenUrl: string,
   clientId: string,
   clientSecret: string,
+  signal?: AbortSignal,
 ): Promise<{ access_token: string; expires_in: number }> {
-  const res = await fetchFn(tokenUrl, {
+  const init: RequestInit = {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body:
@@ -100,7 +103,10 @@ async function requestAppToken(
       "&client_secret=" +
       encodeURIComponent(clientSecret) +
       "&grant_type=client_credentials",
-  });
+  };
+  if (signal) init.signal = signal;
+
+  const res = await fetchFn(tokenUrl, init);
 
   if (!res.ok) {
     throw new AuthError(`AppToken obtain error ${res.status}: ${await res.text()}`, res.status);
@@ -121,6 +127,7 @@ export class BaseClient {
   private readonly tokenUrl: string;
   private readonly validateUrl: string;
   private readonly fetchFn: FetchLike;
+  private readonly timeoutMs: number;
   private currentToken: UserToken | AppToken;
   private headers: Record<string, string>;
   private jsonHeaders: Record<string, string>;
@@ -135,6 +142,7 @@ export class BaseClient {
     this.validateUrl = authBaseUrl + "/validate";
 
     this.fetchFn = resolveFetch(options.fetch);
+    this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
     if (options.token) {
       this.currentToken = options.token;
@@ -198,7 +206,7 @@ export class BaseClient {
       const serializedBody = hasBody ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined;
 
       const usedToken = this.currentToken.access_token;
-      let res = await this.fetchFn(
+      let res = await this.fetchWithTimeout(
         url,
         hasBody ? { method, headers: this.jsonHeaders, body: serializedBody } : { method, headers: this.headers },
       );
@@ -212,7 +220,7 @@ export class BaseClient {
           await this.refreshPromise;
         }
 
-        res = await this.fetchFn(
+        res = await this.fetchWithTimeout(
           url,
           hasBody ? { method, headers: this.jsonHeaders, body: serializedBody } : { method, headers: this.headers },
         );
@@ -326,7 +334,7 @@ export class BaseClient {
    */
   async validateToken(): Promise<ValidateToken> {
     try {
-      const res = await this.fetchFn(this.validateUrl, {
+      const res = await this.fetchWithTimeout(this.validateUrl, {
         headers: {
           Authorization: "OAuth " + this.currentToken.access_token,
         },
@@ -397,7 +405,7 @@ export class BaseClient {
     }
 
     const token = this.currentToken as UserToken;
-    const res = await this.fetchFn(this.tokenUrl, {
+    const res = await this.fetchWithTimeout(this.tokenUrl, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body:
@@ -443,7 +451,13 @@ export class BaseClient {
       throw new AuthError("clientSecret is required to obtain an app token");
     }
 
-    const data = await requestAppToken(this.fetchFn, this.tokenUrl, this.options.clientId, this.options.clientSecret);
+    const data = await requestAppToken(
+      this.fetchFn,
+      this.tokenUrl,
+      this.options.clientId,
+      this.options.clientSecret,
+      this.createTimeoutSignal(),
+    );
     const expiresAt = Date.now() + data.expires_in * 1000;
 
     if (this.isUserToken()) {
@@ -466,6 +480,15 @@ export class BaseClient {
     }
 
     return this.currentToken as AppToken;
+  }
+
+  private createTimeoutSignal(): AbortSignal | undefined {
+    return this.timeoutMs > 0 && Number.isFinite(this.timeoutMs) ? AbortSignal.timeout(this.timeoutMs) : undefined;
+  }
+
+  private fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+    const signal = this.createTimeoutSignal();
+    return this.fetchFn(url, signal ? { ...init, signal } : init);
   }
 
   private updateAuthHeaders(accessToken: string): void {

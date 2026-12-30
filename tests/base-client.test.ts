@@ -212,4 +212,40 @@ describe("BaseClient", () => {
     const invalid = await api.base.validateToken();
     expect(invalid).toEqual({ token: null, status: 401, message: "invalid access token" });
   });
+
+  it("applies AbortSignal timeout by default and allows disabling via timeoutMs", async () => {
+    const signals: (AbortSignal | null | undefined)[] = [];
+    const mockFetch: FetchLike = async (_input, init) => {
+      signals.push(init?.signal);
+      return new Response(JSON.stringify({ data: [] }), { status: 200 });
+    };
+
+    const withDefault = new BaseClient({
+      clientId: "cid",
+      token: { access_token: "tok", expires_at: Date.now() + 60_000 },
+      fetch: mockFetch,
+    });
+    await withDefault.request("GET", "/users");
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+
+    const disabled = new BaseClient({
+      clientId: "cid",
+      token: { access_token: "tok", expires_at: Date.now() + 60_000 },
+      fetch: mockFetch,
+      timeoutMs: 0,
+    });
+    await disabled.request("GET", "/users");
+    expect(signals[1]).toBeUndefined();
+
+    const fastTimeout = new BaseClient({
+      clientId: "cid",
+      token: { access_token: "tok", expires_at: Date.now() + 60_000 },
+      timeoutMs: 25,
+      fetch: (_input, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+        }),
+    });
+    await expect(fastTimeout.request("GET", "/users")).rejects.toThrow();
+  });
 });
